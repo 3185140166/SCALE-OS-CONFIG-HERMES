@@ -1,0 +1,467 @@
+{
+  "version": "2.1",
+  "project": "Next.js 全栈",
+  "agent": "unknown",
+  "tier": "standard",
+  "currentPhase": "plan",
+  "phases": [
+    {
+      "phase": "plan",
+      "status": "active",
+      "startedAt": "2026-07-07T01:33:31.445Z",
+      "completedAt": null,
+      "duration": null,
+      "artifacts": [],
+      "skillsUsed": []
+    },
+    {
+      "phase": "execute",
+      "status": "pending",
+      "startedAt": null,
+      "completedAt": null,
+      "duration": null,
+      "artifacts": [],
+      "skillsUsed": []
+    },
+    {
+      "phase": "verify",
+      "status": "pending",
+      "startedAt": null,
+      "completedAt": null,
+      "duration": null,
+      "artifacts": [],
+      "skillsUsed": []
+    }
+  ],
+  "gates": {
+    "G0": {
+      "id": "G0",
+      "name": "Build 通过",
+      "phase": "execute",
+      "verifyCommand": "bash scripts/gates/G0-verify.sh",
+      "blocking": true,
+      "status": "skipped",
+      "verifiedAt": null
+    },
+    "G2": {
+      "id": "G2",
+      "name": "计划文档化",
+      "phase": "plan",
+      "verifyCommand": "bash scripts/gates/G2-verify.sh",
+      "blocking": true,
+      "status": "pending",
+      "verifiedAt": null
+    },
+    "G3": {
+      "id": "G3",
+      "name": "TDD合规",
+      "phase": "execute",
+      "verifyCommand": "bash scripts/gates/G3-verify.sh",
+      "blocking": true,
+      "status": "skipped",
+      "verifiedAt": null
+    },
+    "G4": {
+      "id": "G4",
+      "name": "Lint通过",
+      "phase": "verify",
+      "verifyCommand": "bash scripts/gates/G4-verify.sh",
+      "blocking": true,
+      "status": "pending",
+      "verifiedAt": null
+    },
+    "G5": {
+      "id": "G5",
+      "name": "测试通过",
+      "phase": "verify",
+      "verifyCommand": "bash scripts/gates/G5-verify.sh",
+      "blocking": true,
+      "status": "pending",
+      "verifiedAt": null
+    },
+    "G6": {
+      "id": "G6",
+      "name": "类型检查通过",
+      "phase": "verify",
+      "verifyCommand": "bash scripts/gates/G6-verify.sh",
+      "blocking": true,
+      "status": "pending",
+      "verifiedAt": null
+    },
+    "G11": {
+      "id": "G11",
+      "name": "上下文预算",
+      "phase": "plan",
+      "verifyCommand": "bash scripts/gates/G11-verify.sh",
+      "blocking": false,
+      "status": "skipped",
+      "verifiedAt": null
+    },
+    "G13": {
+      "id": "G13",
+      "name": "多 Agent 协调",
+      "phase": "execute",
+      "verifyCommand": "bash scripts/gates/G13-verify.sh",
+      "blocking": false,
+      "status": "skipped",
+      "verifiedAt": null
+    },
+    "G14": {
+      "id": "G14",
+      "name": "技能使用验证",
+      "phase": "execute",
+      "verifyCommand": "bash scripts/gates/G14-verify.sh",
+      "blocking": false,
+      "status": "skipped",
+      "verifiedAt": null
+    },
+    "G15": {
+      "id": "G15",
+      "name": "工程规范",
+      "phase": "verify",
+      "verifyCommand": "bash scripts/gates/G15-verify.sh",
+      "blocking": false,
+      "status": "skipped",
+      "verifiedAt": null
+    },
+    "G16": {
+      "id": "G16",
+      "name": "提交纪律",
+      "phase": "consolidate",
+      "verifyCommand": "bash scripts/gates/G16-verify.sh",
+      "blocking": true,
+      "status": "pending",
+      "verifiedAt": null
+    },
+    "G18": {
+      "id": "G18",
+      "name": "运行时证据",
+      "phase": "verify",
+      "verifyCommand": "bash scripts/gates/G18-verify.sh",
+      "blocking": true,
+      "status": "skipped",
+      "verifiedAt": null
+    },
+    "G21": {
+      "id": "G21",
+      "name": "上下文预算",
+      "phase": "plan",
+      "verifyCommand": "bash scripts/gates/G21-verify.sh",
+      "blocking": false,
+      "status": "skipped",
+      "verifiedAt": null
+    }
+  },
+  "metrics": {
+    "tasksCompleted": 0,
+    "gatesPassed": 0,
+    "gatesFailed": 0,
+    "totalRetries": 0,
+    "phaseDurations": {},
+    "errorPatterns": []
+  },
+  "startedAt": "2026-07-07T01:33:31.445Z",
+  "completedAt": null,
+  "workflowPreset": "ralph-loop",
+  "scaleEnginePreset": "ralph-loop",
+  "workflowMode": "standard",
+  "requiresHumanReview": false,
+  "rollbackRequired": false,
+  "detectors": {
+    "BruteRetry": {
+      "enabled": true
+    },
+    "IdleTool": {
+      "enabled": true
+    },
+    "BusyLoop": {
+      "enabled": false
+    },
+    "PrematureDone": {
+      "enabled": true
+    },
+    "BlameShift": {
+      "enabled": true
+    },
+    "Hallucination": {
+      "enabled": true
+    },
+    "ScopeCreep": {
+      "enabled": false
+    },
+    "CircularEdit": {
+      "enabled": false
+    },
+    "SilentFail": {
+      "enabled": true
+    },
+    "SecretLeak": {
+      "enabled": true
+    },
+    "DangerousCommand": {
+      "enabled": true
+    }
+  },
+  "tierConfig": {
+    "fast-lane": {
+      "id": "sandbox",
+      "tier": "fast-lane",
+      "description": "S 级快速通道：typo / 注释 / 小配置改动，仅验证构建 + 测试 + lint。",
+      "flow": [
+        "fix",
+        "verify"
+      ],
+      "gates": [
+        "G0",
+        "G4",
+        "G5"
+      ],
+      "requiresHumanReview": false,
+      "rollbackRequired": false
+    },
+    "express": {
+      "id": "sandbox",
+      "tier": "fast-lane",
+      "description": "S 级快速通道：typo / 注释 / 小配置改动，仅验证构建 + 测试 + lint。",
+      "flow": [
+        "fix",
+        "verify"
+      ],
+      "gates": [
+        "G0",
+        "G4",
+        "G5"
+      ],
+      "requiresHumanReview": false,
+      "rollbackRequired": false
+    },
+    "standard": {
+      "id": "standard",
+      "tier": "standard",
+      "description": "M 级常规任务：规划 + 执行 + 验证，覆盖核心质量门禁。",
+      "flow": [
+        "plan",
+        "execute",
+        "verify"
+      ],
+      "gates": [
+        "G2",
+        "G4",
+        "G5",
+        "G6",
+        "G16"
+      ],
+      "requiresHumanReview": false,
+      "rollbackRequired": false
+    },
+    "full": {
+      "id": "feature",
+      "tier": "full",
+      "description": "Feature 流程：探索 + 计划 + 执行 + 验证 + 沉淀，含 G18 运行时证据 + G19 代码审查（L 级）。",
+      "flow": [
+        "explore",
+        "plan",
+        "execute",
+        "verify",
+        "consolidate"
+      ],
+      "gates": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G16",
+        "G17",
+        "G18"
+      ],
+      "requiresHumanReview": false,
+      "rollbackRequired": false
+    },
+    "critical": {
+      "id": "critical",
+      "tier": "comprehensive",
+      "description": "CRITICAL 任务全量门禁：探索 + 计划 + 审查 + 执行 + 验证 + 安全 + 沉淀，含 G16–G22 增强门禁。",
+      "flow": [
+        "explore",
+        "plan",
+        "review",
+        "execute",
+        "verify",
+        "security",
+        "consolidate"
+      ],
+      "gates": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G16",
+        "G17",
+        "G18",
+        "G19",
+        "G20"
+      ],
+      "requiresHumanReview": true,
+      "rollbackRequired": false
+    },
+    "comprehensive": {
+      "id": "critical",
+      "tier": "comprehensive",
+      "description": "CRITICAL 任务全量门禁：探索 + 计划 + 审查 + 执行 + 验证 + 安全 + 沉淀，含 G16–G22 增强门禁。",
+      "flow": [
+        "explore",
+        "plan",
+        "review",
+        "execute",
+        "verify",
+        "security",
+        "consolidate"
+      ],
+      "gates": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G16",
+        "G17",
+        "G18",
+        "G19",
+        "G20"
+      ],
+      "requiresHumanReview": true,
+      "rollbackRequired": false
+    }
+  },
+  "taskWorkflows": {
+    "bugfix": {
+      "id": "bugfix",
+      "tier": "standard",
+      "description": "Bugfix 流程：复现 → 修复 → 验证 → 沉淀，含 G16 提交纪律。",
+      "flow": [
+        "reproduce",
+        "fix",
+        "verify",
+        "consolidate"
+      ],
+      "gates": [
+        "G1",
+        "G4",
+        "G5",
+        "G16"
+      ],
+      "requiresHumanReview": false,
+      "rollbackRequired": false
+    },
+    "feature": {
+      "id": "feature",
+      "tier": "full",
+      "description": "Feature 流程：探索 + 计划 + 执行 + 验证 + 沉淀，含 G18 运行时证据 + G19 代码审查（L 级）。",
+      "flow": [
+        "explore",
+        "plan",
+        "execute",
+        "verify",
+        "consolidate"
+      ],
+      "gates": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G16",
+        "G17",
+        "G18"
+      ],
+      "requiresHumanReview": false,
+      "rollbackRequired": false
+    },
+    "refactor": {
+      "id": "refactor",
+      "tier": "full",
+      "description": "Refactor 流程：基线捕获 + 回归安全验证，含 G16–G18 增强门禁。",
+      "flow": [
+        "explore",
+        "plan",
+        "execute",
+        "verify",
+        "consolidate"
+      ],
+      "gates": [
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G6",
+        "G16",
+        "G17",
+        "G18"
+      ],
+      "requiresHumanReview": false,
+      "rollbackRequired": false
+    },
+    "migration": {
+      "id": "migration",
+      "tier": "comprehensive",
+      "description": "Migration 流程：备份 + 回滚证据 + 人工审查，含 G16–G20 全套增强门禁。",
+      "flow": [
+        "explore",
+        "plan",
+        "backup",
+        "execute",
+        "verify",
+        "rollback-test"
+      ],
+      "gates": [
+        "G1",
+        "G2",
+        "G4",
+        "G5",
+        "G7",
+        "G16",
+        "G17",
+        "G18",
+        "G19",
+        "G20"
+      ],
+      "requiresHumanReview": true,
+      "rollbackRequired": true
+    },
+    "securityPatch": {
+      "id": "security-patch",
+      "tier": "comprehensive",
+      "description": "Security patch 流程：复现 + 修复 + 安全验证 + 审查，G19/G20 阻断。",
+      "flow": [
+        "reproduce",
+        "plan",
+        "fix",
+        "verify",
+        "security",
+        "consolidate"
+      ],
+      "gates": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G7",
+        "G16",
+        "G18",
+        "G19",
+        "G20"
+      ],
+      "requiresHumanReview": true,
+      "rollbackRequired": false
+    }
+  }
+}

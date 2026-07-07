@@ -1,0 +1,895 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scale-os.dev/schemas/governance.schema.json",
+  "title": "SCALE Engine Governance DSL",
+  "description": "Unified configuration for SCALE Engine v2.1 — replaces 7 scattered JSON configs. Reference: scale-engine/docs/workflow/IMPROVEMENT_ROADMAP.md #4",
+  "type": "object",
+  "required": [
+    "version",
+    "project",
+    "gate_profile",
+    "profiles",
+    "gates"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "enum": [
+        "2.1"
+      ],
+      "description": "DSL schema version (currently 2.1)"
+    },
+    "project": {
+      "type": "string",
+      "description": "Project name",
+      "minLength": 1
+    },
+    "scenario_mode": {
+      "type": "string",
+      "enum": [
+        "sandbox",
+        "standard",
+        "critical"
+      ],
+      "description": "SCALE scenario mode (legacy 3-tier; gate_profile supersedes for gate selection)"
+    },
+    "gate_profile": {
+      "type": "string",
+      "enum": [
+        "fast-lane",
+        "standard",
+        "full",
+        "comprehensive"
+      ],
+      "description": "Active gate profile — determines which G0–G22 gates are enforced"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when this file was generated"
+    },
+    "profiles": {
+      "type": "object",
+      "description": "Profile definitions (4 tiers)",
+      "properties": {
+        "fast-lane": {
+          "type": "object",
+          "description": "S-level fast path (typo / comment / config)",
+          "properties": {
+            "description": {
+              "type": "string"
+            },
+            "gates": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "G0",
+                  "G1",
+                  "G2",
+                  "G3",
+                  "G4",
+                  "G5",
+                  "G6",
+                  "G7",
+                  "G8",
+                  "G16",
+                  "G17",
+                  "G18",
+                  "G19",
+                  "G20",
+                  "G21",
+                  "G22"
+                ]
+              }
+            },
+            "evidence_required": {
+              "type": "boolean"
+            },
+            "max_changed_files": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_diff_size_kb": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "standard": {
+          "type": "object",
+          "description": "M-level normal task (2-5 files behavior change)",
+          "properties": {
+            "description": {
+              "type": "string"
+            },
+            "gates": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "G0",
+                  "G1",
+                  "G2",
+                  "G3",
+                  "G4",
+                  "G5",
+                  "G6",
+                  "G7",
+                  "G8",
+                  "G16",
+                  "G17",
+                  "G18",
+                  "G19",
+                  "G20",
+                  "G21",
+                  "G22"
+                ]
+              }
+            },
+            "evidence_required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "full": {
+          "type": "object",
+          "description": "L-level cross-module / refactor",
+          "properties": {
+            "description": {
+              "type": "string"
+            },
+            "gates": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "G0",
+                  "G1",
+                  "G2",
+                  "G3",
+                  "G4",
+                  "G5",
+                  "G6",
+                  "G7",
+                  "G8",
+                  "G16",
+                  "G17",
+                  "G18",
+                  "G19",
+                  "G20",
+                  "G21",
+                  "G22"
+                ]
+              }
+            },
+            "evidence_required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "comprehensive": {
+          "type": "object",
+          "description": "CRITICAL auth / money / migration",
+          "properties": {
+            "description": {
+              "type": "string"
+            },
+            "gates": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "G0",
+                  "G1",
+                  "G2",
+                  "G3",
+                  "G4",
+                  "G5",
+                  "G6",
+                  "G7",
+                  "G8",
+                  "G16",
+                  "G17",
+                  "G18",
+                  "G19",
+                  "G20",
+                  "G21",
+                  "G22"
+                ]
+              }
+            },
+            "evidence_required": {
+              "type": "boolean"
+            },
+            "requires_human_review": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "object",
+      "description": "Per-gate configuration (drives scripts/gates/all.sh)",
+      "properties": {
+        "G0": {
+          "type": "object",
+          "description": "Gate G0 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        },
+        "G1": {
+          "type": "object",
+          "description": "Gate G1 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        },
+        "G2": {
+          "type": "object",
+          "description": "Gate G2 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        },
+        "G3": {
+          "type": "object",
+          "description": "Gate G3 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        },
+        "G4": {
+          "type": "object",
+          "description": "Gate G4 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        },
+        "G5": {
+          "type": "object",
+          "description": "Gate G5 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        },
+        "G6": {
+          "type": "object",
+          "description": "Gate G6 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        },
+        "G7": {
+          "type": "object",
+          "description": "Gate G7 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        },
+        "G8": {
+          "type": "object",
+          "description": "Gate G8 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        },
+        "G16": {
+          "type": "object",
+          "description": "Gate G16 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        },
+        "G17": {
+          "type": "object",
+          "description": "Gate G17 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        },
+        "G18": {
+          "type": "object",
+          "description": "Gate G18 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        },
+        "G19": {
+          "type": "object",
+          "description": "Gate G19 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        },
+        "G20": {
+          "type": "object",
+          "description": "Gate G20 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        },
+        "G21": {
+          "type": "object",
+          "description": "Gate G21 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        },
+        "G22": {
+          "type": "object",
+          "description": "Gate G22 configuration",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Human-readable gate name"
+            },
+            "active": {
+              "type": "boolean",
+              "description": "Whether this gate is enforced by the active profile"
+            },
+            "blocking": {
+              "type": "boolean",
+              "description": "If true, gate failure blocks the pipeline"
+            },
+            "command": {
+              "type": "string",
+              "description": "Shell command or description of verification"
+            }
+          },
+          "required": [
+            "name",
+            "active",
+            "blocking"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "engineering_standards": {
+      "type": "object",
+      "description": "Engineering standards rules",
+      "properties": {
+        "typescript": {
+          "type": "object",
+          "properties": {
+            "strict_mode": {
+              "type": "boolean"
+            },
+            "min_coverage": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "testing": {
+          "type": "object",
+          "properties": {
+            "framework": {
+              "type": "string"
+            },
+            "tdd_enforced": {
+              "type": "boolean"
+            },
+            "min_test_count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "documentation": {
+          "type": "object",
+          "properties": {
+            "required_for": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "S",
+                  "M",
+                  "L",
+                  "CRITICAL"
+                ]
+              }
+            },
+            "link_validation": {
+              "type": "boolean",
+              "description": "G17 docs hygiene"
+            },
+            "template_dir": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "object",
+      "description": "Resource governance",
+      "properties": {
+        "context_budget_tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "G21 context budget"
+        },
+        "workspace_max_age_hours": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parallel_workspaces": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "log_retention_days": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "G22 session health"
+        },
+        "git_policy": {
+          "type": "object",
+          "properties": {
+            "canonical_docs": {
+              "type": "string",
+              "enum": [
+                "commit",
+                "commit-summary-only",
+                "ignore-by-default",
+                "external-store"
+              ]
+            },
+            "task_artifacts": {
+              "type": "string",
+              "enum": [
+                "commit",
+                "commit-summary-only",
+                "ignore-by-default",
+                "external-store"
+              ]
+            },
+            "generated_evidence": {
+              "type": "string",
+              "enum": [
+                "commit",
+                "commit-summary-only",
+                "ignore-by-default",
+                "external-store"
+              ]
+            },
+            "temporary_work_files": {
+              "type": "string",
+              "enum": [
+                "commit",
+                "commit-summary-only",
+                "ignore-by-default",
+                "external-store"
+              ]
+            },
+            "large_media": {
+              "type": "string",
+              "enum": [
+                "commit",
+                "commit-summary-only",
+                "ignore-by-default",
+                "external-store"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "orchestration": {
+      "type": "object",
+      "description": "Orchestration settings",
+      "properties": {
+        "tracker": {
+          "type": "string",
+          "enum": [
+            "github",
+            "gitlab",
+            "jira",
+            "linear"
+          ]
+        },
+        "polling_interval_ms": {
+          "type": "integer",
+          "minimum": 1000
+        },
+        "agent_coordination": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "blocking"
+          ],
+          "description": "G13"
+        },
+        "skill_routing": {
+          "type": "string",
+          "enum": [
+            "off",
+            "warn",
+            "block",
+            "progressive-disclosure"
+          ],
+          "description": "G14"
+        }
+      },
+      "additionalProperties": false
+    },
+    "verification_profiles": {
+      "type": "object",
+      "description": "Verification profile definitions",
+      "properties": {
+        "fast": {
+          "$ref": "#/$defs/verificationProfile"
+        },
+        "default": {
+          "$ref": "#/$defs/verificationProfile"
+        },
+        "release": {
+          "$ref": "#/$defs/verificationProfile"
+        },
+        "productSmoke": {
+          "$ref": "#/$defs/verificationProfile"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "verificationProfile": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "success_rule": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

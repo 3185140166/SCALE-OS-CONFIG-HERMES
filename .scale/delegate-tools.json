@@ -1,0 +1,80 @@
+{
+  "_comment": "SCALE OS 生成的 hermes 委派工具配置 — 定义可调用的 AI 编码工具及其命令模板",
+  "_doc": "此文件由 hermes/openclaw 读取，用于在编排任务时选择合适的 AI 编码工具执行子任务",
+  "version": "1.0",
+  "orchestrator": "hermes",
+  "generated_at": "2026-07-07T01:33:31.445Z",
+  "tools": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "emoji": "🟠",
+      "bestFor": "深度代码理解、全栈重构、长上下文任务",
+      "command": "claude --print \"{{prompt}}\"",
+      "mode": "both",
+      "respectsCwd": true,
+      "outputFormat": "stdout",
+      "installCheck": "claude --version",
+      "installCmd": "npm install -g @anthropic-ai/claude-code",
+      "timeoutSecs": 600,
+      "supportsStreaming": true
+    },
+    {
+      "id": "codex",
+      "name": "Codex CLI",
+      "emoji": "🔵",
+      "bestFor": "后端开发、Python 脚本、sandbox 隔离执行",
+      "command": "codex --quiet \"{{prompt}}\"",
+      "mode": "both",
+      "respectsCwd": true,
+      "outputFormat": "stdout",
+      "installCheck": "codex --version",
+      "installCmd": "npm i -g @openai/codex",
+      "timeoutSecs": 600,
+      "supportsStreaming": true
+    }
+  ],
+  "routing_rules": {
+    "_doc": "选择委派工具的优先级规则",
+    "rules": [
+      {
+        "condition": "任务需要深度代码理解或全栈重构",
+        "prefer": "claude-code"
+      },
+      {
+        "condition": "任务需要 sandbox 隔离或 Python 后端",
+        "prefer": "codex"
+      },
+      {
+        "condition": "任务需要 Git 集成自动 commit",
+        "prefer": "aider"
+      },
+      {
+        "condition": "任务需要多模态或 Google 生态",
+        "prefer": "gemini"
+      },
+      {
+        "condition": "任务需要中文优化或企业合规",
+        "prefer": "qwen-code"
+      },
+      {
+        "condition": "任务需要成本敏感的中文代码生成",
+        "prefer": "deepseek-tui"
+      }
+    ]
+  },
+  "usage_examples": [
+    {
+      "scenario": "用 Claude Code 实现一个新 API 端点",
+      "command": "claude --print \"实现 /api/users POST 端点，含输入校验和错误处理\""
+    },
+    {
+      "scenario": "用 Codex 修复一个 Python bug",
+      "command": "codex --quiet \"修复 auth/login.py 中的 token 过期检查逻辑\""
+    },
+    {
+      "scenario": "用 Aider 重构一个模块并自动 commit",
+      "command": "aider --message \"...\" --yes"
+    }
+  ]
+}

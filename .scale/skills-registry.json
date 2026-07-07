@@ -1,0 +1,608 @@
+{
+  "version": "1.0",
+  "policy": {
+    "discovery": "任务开始时只读取技能名称、说明、触发条件；需要时再打开 SKILL.md。",
+    "install": "安装前必须检查来源、脚本、权限、依赖和 lockfile 变化；禁止 curl | bash。",
+    "execution": "按任务阶段组合最小技能集，避免把无关技能塞进主上下文。",
+    "evidence": "M/L/CRITICAL 任务在 summary.md 记录 skills_used、失败原因和替代方案。"
+  },
+  "entries": [
+    {
+      "id": "graphify",
+      "name": "Graphify",
+      "category": "context",
+      "tier": "recommended",
+      "status": "reference",
+      "sourceRepo": "https://github.com/jnMetaCode/agency-agents-zh",
+      "trigger": "项目结构复杂时",
+      "safety": "review-before-install",
+      "installCommand": "pip install graphifyy && graphify install",
+      "riskFlags": [],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "systematic-debugging",
+      "name": "Systematic Debugging (Superpowers)",
+      "category": "context",
+      "tier": "core",
+      "status": "reference",
+      "sourceRepo": "https://github.com/jnMetaCode/agency-agents-zh",
+      "trigger": "修复bug连续2次失败",
+      "safety": "review-before-install",
+      "installCommand": "在 hermes.json 中添加技能配置",
+      "riskFlags": [],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "harness-engineering",
+      "name": "Harness Engineering 范式",
+      "category": "context",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "参照 https://github.com/deusyu/harness-engineering 的 AGENTS.md 模板",
+      "riskFlags": [
+        "unknown-source",
+        "manual-review"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "brainstorming",
+      "name": "Brainstorming (Superpowers)",
+      "category": "planning",
+      "tier": "recommended",
+      "status": "reference",
+      "sourceRepo": "https://github.com/jnMetaCode/agency-agents-zh",
+      "trigger": "设计阶段开始时",
+      "safety": "review-before-install",
+      "installCommand": "在 hermes.json 中添加技能配置",
+      "riskFlags": [],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "freeze-guard",
+      "name": "Freeze Guard (gstack)",
+      "category": "execution",
+      "tier": "core",
+      "status": "reference",
+      "sourceRepo": "https://github.com/jnMetaCode/agency-agents-zh",
+      "trigger": "执行阶段开始前",
+      "safety": "review-before-install",
+      "installCommand": "参照 https://github.com/garrytan/gstack 仓库 README 安装",
+      "riskFlags": [
+        "manual-review"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "ce-work",
+      "name": "CE Work",
+      "category": "execution",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "参照 CE 官方 README 适配 Hermes",
+      "riskFlags": [
+        "unknown-source",
+        "manual-review"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "tdd",
+      "name": "TDD (Superpowers)",
+      "category": "quality",
+      "tier": "core",
+      "status": "reference",
+      "sourceRepo": "https://github.com/jnMetaCode/agency-agents-zh",
+      "trigger": "写任何新代码时",
+      "safety": "review-before-install",
+      "installCommand": "在 hermes.json 中添加技能配置",
+      "riskFlags": [],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "verification",
+      "name": "Verification (Superpowers)",
+      "category": "quality",
+      "tier": "core",
+      "status": "reference",
+      "sourceRepo": "https://github.com/jnMetaCode/agency-agents-zh",
+      "trigger": "声称完成前必须验证",
+      "safety": "review-before-install",
+      "installCommand": "在 hermes.json 中添加技能配置",
+      "riskFlags": [],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "qa",
+      "name": "QA (gstack)",
+      "category": "quality",
+      "tier": "core",
+      "status": "reference",
+      "sourceRepo": "https://github.com/jnMetaCode/agency-agents-zh",
+      "trigger": "功能开发完成后",
+      "safety": "review-before-install",
+      "installCommand": "参照 https://github.com/garrytan/gstack 仓库 README 安装",
+      "riskFlags": [
+        "manual-review"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "review",
+      "name": "Review (gstack)",
+      "category": "quality",
+      "tier": "recommended",
+      "status": "reference",
+      "sourceRepo": "https://github.com/jnMetaCode/agency-agents-zh",
+      "trigger": "提交PR前",
+      "safety": "review-before-install",
+      "installCommand": "参照 https://github.com/garrytan/gstack 仓库 README 安装",
+      "riskFlags": [
+        "manual-review"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "investigate",
+      "name": "Investigate (gstack)",
+      "category": "quality",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "参照 https://github.com/garrytan/gstack 仓库 README 安装",
+      "riskFlags": [
+        "unknown-source",
+        "manual-review"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "cso",
+      "name": "CSO (gstack)",
+      "category": "quality",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "参照 https://github.com/garrytan/gstack 仓库 README 安装",
+      "riskFlags": [
+        "unknown-source",
+        "manual-review"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "ce-compound",
+      "name": "CE Compound",
+      "category": "knowledge",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "参照 CE 官方 README 适配 Hermes",
+      "riskFlags": [
+        "unknown-source",
+        "manual-review"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "ship",
+      "name": "Ship (gstack)",
+      "category": "deployment",
+      "tier": "recommended",
+      "status": "reference",
+      "sourceRepo": "https://github.com/jnMetaCode/agency-agents-zh",
+      "trigger": "准备发布时",
+      "safety": "review-before-install",
+      "installCommand": "参照 https://github.com/garrytan/gstack 仓库 README 安装",
+      "riskFlags": [
+        "manual-review"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "land-and-deploy",
+      "name": "Land and Deploy (gstack)",
+      "category": "deployment",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "参照 https://github.com/garrytan/gstack 仓库 README 安装",
+      "riskFlags": [
+        "unknown-source",
+        "manual-review"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "canary",
+      "name": "Canary (gstack)",
+      "category": "deployment",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "参照 https://github.com/garrytan/gstack 仓库 README 安装",
+      "riskFlags": [
+        "unknown-source",
+        "manual-review"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "benchmark",
+      "name": "Benchmark (gstack)",
+      "category": "deployment",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "参照 https://github.com/garrytan/gstack 仓库 README 安装",
+      "riskFlags": [
+        "unknown-source",
+        "manual-review"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "mcp-memory",
+      "name": "Memory MCP",
+      "category": "mcp",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "在 hermes.json 中添加 mcpServers 配置",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "mcp-fetch",
+      "name": "Fetch MCP",
+      "category": "mcp",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "在 hermes.json 中添加 mcpServers 配置",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "mcp-sequential-thinking",
+      "name": "Sequential Thinking MCP",
+      "category": "mcp",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "在 hermes.json 中添加 mcpServers 配置",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "mcp-playwright",
+      "name": "Playwright MCP",
+      "category": "mcp",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "在 hermes.json 中添加 mcpServers 配置",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "mcp-context7",
+      "name": "Context7 MCP",
+      "category": "mcp",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "在 hermes.json 中添加 mcpServers 配置",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "mcp-figma",
+      "name": "Figma MCP",
+      "category": "mcp",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "在 hermes.json 中添加 mcpServers 配置",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "mcp-github",
+      "name": "GitHub MCP",
+      "category": "mcp",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "参照 GitHub 官方 MCP 服务器文档安装",
+      "riskFlags": [
+        "unknown-source",
+        "manual-review"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "mcp-supabase",
+      "name": "Supabase MCP",
+      "category": "mcp",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "在 hermes.json 中添加 mcpServers 配置",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "mcp-sentry",
+      "name": "Sentry MCP",
+      "category": "mcp",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "在 hermes.json 中添加 mcpServers 配置",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "mcp-slack",
+      "name": "Slack MCP",
+      "category": "mcp",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "在 hermes.json 中添加 mcpServers 配置",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "mcp-postgres",
+      "name": "PostgreSQL MCP",
+      "category": "mcp",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "在 hermes.json 中添加 mcpServers 配置",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "mcp-docker",
+      "name": "Docker MCP",
+      "category": "mcp",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "在 hermes.json 中添加 mcpServers 配置",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "cli-gh",
+      "name": "GitHub CLI (gh)",
+      "category": "cli",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "brew install gh && gh auth login",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "cli-jq",
+      "name": "jq",
+      "category": "cli",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "brew install jq",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "cli-ripgrep",
+      "name": "ripgrep (rg)",
+      "category": "cli",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "brew install ripgrep",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "cli-aws",
+      "name": "AWS CLI",
+      "category": "cli",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "brew install awscli && aws configure",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "cli-sentry",
+      "name": "Sentry CLI",
+      "category": "cli",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "brew install sentry-cli && sentry-cli login",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "web-access",
+      "name": "web-access",
+      "category": "search",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "git clone --depth 1 https://github.com/eze-is/web-access.git ~/.hermes/skills/web-access",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "awesome-design-md",
+      "name": "awesome-design-md",
+      "category": "design",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "git clone --depth 1 https://github.com/VoltAgent/awesome-design-md.git ~/.hermes/skills/awesome-design-md",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "ui-ux-pro-max-skill",
+      "name": "ui-ux-pro-max-skill",
+      "category": "design",
+      "tier": "optional",
+      "status": "reference",
+      "sourceRepo": null,
+      "trigger": "任务语义明确相关时使用",
+      "safety": "review-before-install",
+      "installCommand": "git clone --depth 1 https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git ~/.hermes/skills/ui-ux-pro-max",
+      "riskFlags": [
+        "unknown-source"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "performance-optimization",
+      "name": "Performance Optimization (Agent Skills)",
+      "category": "quality",
+      "tier": "recommended",
+      "status": "installable",
+      "sourceRepo": "https://github.com/jnMetaCode/agency-agents-zh",
+      "trigger": "存在性能要求或怀疑性能回退时",
+      "safety": "review-before-install",
+      "installCommand": "参照 Agent Skills 官方 README 适配 Hermes",
+      "riskFlags": [
+        "manual-review"
+      ],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "zoom-out",
+      "name": "Zoom Out (MattPocock)",
+      "category": "context",
+      "tier": "recommended",
+      "status": "installable",
+      "sourceRepo": "https://github.com/mattpocock/skills",
+      "trigger": "进入不熟悉的代码区域时",
+      "safety": "review-before-install",
+      "installCommand": "npx skills@latest add mattpocock/skills",
+      "riskFlags": [],
+      "recommendedAction": "review source before install or execution"
+    },
+    {
+      "id": "code-review-graph",
+      "name": "Code Review Graph",
+      "category": "context",
+      "tier": "recommended",
+      "status": "installable",
+      "sourceRepo": "https://github.com/tirth8205/code-review-graph",
+      "trigger": "大型项目或代码审查场景",
+      "safety": "review-before-install",
+      "installCommand": "参照 https://github.com/tirth8205/code-review-graph README 适配",
+      "riskFlags": [
+        "manual-review"
+      ],
+      "recommendedAction": "review source before install or execution"
+    }
+  ]
+}

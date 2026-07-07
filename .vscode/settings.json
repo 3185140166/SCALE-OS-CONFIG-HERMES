@@ -1,0 +1,9 @@
+{
+  "yaml.schemas": {
+    ".scale/governance.schema.json": ".scale/governance.yaml"
+  },
+  "yaml.format.enable": true,
+  "yaml.validate": true,
+  "yaml.completion": true,
+  "yaml.hover": true
+}
